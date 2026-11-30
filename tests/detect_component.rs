@@ -35,23 +35,23 @@ fn test() -> eyre::Result<()> {
     let res = detect_components("tests/assets/item_legend0.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_legend1.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_legend2.png")?;
     assert_eq!(res.main_item, Possible);
     assert_eq!(res.side_item[0], Found);
     assert_eq!(res.side_item[1], Found);
-    for i in 2..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[2..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_rare0.png")?;
@@ -62,8 +62,8 @@ fn test() -> eyre::Result<()> {
     assert_eq!(res.side_item[3], Found);
     assert_eq!(res.side_item[4], Found);
     assert_eq!(res.side_item[5], Found);
-    for i in 6..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[6..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_rare1.png")?;
@@ -72,79 +72,79 @@ fn test() -> eyre::Result<()> {
     assert_eq!(res.side_item[1], Found);
     assert_eq!(res.side_item[2], Found);
     assert_eq!(res.side_item[3], Found);
-    for i in 4..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[4..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_rare2.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common0.png")?;
     assert_eq!(res.main_item, Absent);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common1.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common2.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
     assert_eq!(res.side_item[1], Found);
-    for i in 2..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[2..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common3.png")?;
     assert_eq!(res.main_item, Absent);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common4.png")?;
     assert_eq!(res.main_item, Found);
     assert_eq!(res.side_item[0], Found);
-    for i in 1..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[1..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/item_common5.png")?;
     assert_eq!(res.main_item, Absent);
     assert_eq!(res.side_item[0], Absent);
-    for i in 1..8 {
-        assert_eq!(res.side_item[i], Found, "{i}");
+    for item in &res.side_item[1..8] {
+        assert_eq!(*item, Found);
     }
-    for i in 9..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item[9..] {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/no_item0.png")?;
     assert_eq!(res.main_item, Absent);
-    for i in 0..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/no_item1.png")?;
     assert_eq!(res.main_item, Absent);
-    for i in 0..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item {
+        assert_eq!(*item, Absent);
     }
 
     let res = detect_components("tests/assets/no_item2.png")?;
     assert_eq!(res.main_item, Absent);
-    for i in 0..res.side_item.len() {
-        assert_eq!(res.side_item[i], Absent, "{i}");
+    for item in &res.side_item {
+        assert_eq!(*item, Absent);
     }
 
     Ok(())
