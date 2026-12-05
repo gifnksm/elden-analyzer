@@ -62,7 +62,7 @@ jobs:
           merge-multiple: true
 
       - name: Releasing assets
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: target/dist/*
           generate_release_notes: true
