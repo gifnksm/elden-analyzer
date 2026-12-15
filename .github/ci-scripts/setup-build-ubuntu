@@ -4,11 +4,24 @@ set -eux
 
 sudo apt-get update -y
 
+# bindgen
+sudo apt-get install -y clang libclang-dev llvm-dev
+
+# GitHub-hosted runners provide multiple LLVM versions. bindgen may use
+# different versions of clang (for include paths) and libclang (for parsing),
+# causing standard headers such as stdatomic.h to fail to resolve correctly.
+# Select both from Ubuntu's default LLVM toolchain.
+# https://github.com/rust-lang/rust-bindgen/issues/2682
+llvm_bindir=$(/usr/bin/llvm-config --bindir)
+llvm_libdir=$(/usr/bin/llvm-config --libdir)
+echo "CLANG_PATH=${llvm_bindir}/clang" >> "$GITHUB_ENV"
+echo "LIBCLANG_PATH=${llvm_libdir}" >> "$GITHUB_ENV"
+
 # tesseract-sys
 sudo apt-get install -y libtesseract-dev libleptonica-dev pkg-config
 
 # ffmpeg-next
-sudo apt-get install -y clang libavcodec-dev libavformat-dev libavutil-dev libswscale-dev pkg-config
+sudo apt-get install -y libavcodec-dev libavformat-dev libavutil-dev libswscale-dev pkg-config
 
 # sdl2
 sudo apt-get install -y cmake
