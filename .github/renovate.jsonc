@@ -38,6 +38,13 @@
       "separateMajorMinor": false
     },
     {
+      "description": "imageproc's display-window feature pulls in sdl2, and the direct dependency enables use-vcpkg on the same version",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["imageproc", "sdl2"],
+      "groupName": "imageproc and sdl2 crates",
+      "separateMajorMinor": false
+    },
+    {
       "description": "Disable mise lock file maintenance",
       "matchManagers": ["mise"],
       "matchUpdateTypes": ["lockFileMaintenance"],
