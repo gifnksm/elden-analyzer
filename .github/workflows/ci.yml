@@ -132,7 +132,7 @@ jobs:
         run: ./.github/ci-scripts/setup-build-ubuntu
       - run: just ci-coverage
         shell: bash
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: target/codecov.json
