@@ -92,7 +92,7 @@ maintenance = { status = "experimental" }
 [package.metadata.vcpkg]
 git = "https://github.com/microsoft/vcpkg"
 branch = "master"
-dependencies = ["ffmpeg[avcodec,avformat,swscale]", "sdl2", "leptonica", "tesseract"]
+dependencies = ["ffmpeg[avcodec,avformat,swscale]", "sdl2", "leptonica", "tesseract[core]"]
 
 [package.metadata.vcpkg.target]
 x86_64-pc-windows-msvc = { triplet = "x64-windows-static-md" }

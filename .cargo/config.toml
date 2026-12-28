@@ -1,2 +1,10 @@
 [registry]
 global-min-publish-age = "3 days"
+
+[env]
+# Work around CMake 4.x incompatibility with the SDL2 sources bundled by sdl2-sys.
+# CMake 3.x (e.g. `mise x cmake@3 -- cargo build`) is not a viable workaround
+# with Visual Studio 2026, whose generator requires CMake 4.2 or later.
+# Remove once sdl2 and imageproc are updated to use a CMake 4.x-compatible SDL2.
+CMAKE_POLICY_VERSION_MINIMUM = "3.5"
+
