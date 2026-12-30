@@ -788,9 +788,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "lockfree-object-pool"
-version = "0.1.6"
+version = "0.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9374ef4228402d4b7e403e5838cb880d9ee663314b0a900d5a6aabf0c213552e"
+checksum = "25816a512222d073a563d4d5368cfd9356b77f1a3a5e9e01a1c019ed9e58254b"
 
 [[package]]
 name = "log"
