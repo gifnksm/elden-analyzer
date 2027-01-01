@@ -1315,9 +1315,9 @@ dependencies = [
 
 [[package]]
 name = "tesseract-plumbing"
-version = "0.15.0"
+version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc95c350ce86ffaaa6b538131cc4aa50c8c63e8ea9b449b8830c8b8bc815fdef"
+checksum = "5ef687d1aa38e059cb76850eda7d0a0181c8f28c689f1d53de6672ddeecf5d70"
 dependencies = [
  "leptonica-plumbing",
  "tesseract-sys",
